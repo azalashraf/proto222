@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQUAPURE PRO | Ultra-Premium Water Purification Systems & Enterprise Solutions</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #060607;
+            --panel-dark: #0f1012;
+            --gold: #d4af37;
+            --rose-gold: #c39b7d;
+            --rose-gold-glow: rgba(195, 155, 125, 0.15);
+            --electric-blue: #007aff;
+            --cyan-glow: rgba(0, 122, 255, 0.3);
+            --text-pure: #ffffff;
+            --text-muted: #8e8e93;
+            --border-glass: rgba(255, 255, 255, 0.06);
+            --glass-card: rgba(15, 16, 18, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-pure);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* --- IMMERSIVE INTERACTION LAYERS --- */
+        #ui-cursor-core {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--text-pure);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+        #ui-cursor-aura {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--rose-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+
+        /* --- CHROMATIC GLOBAL WATER ENGINE --- */
+        .water-matrix-background {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+        canvas { display: block; width: 100%; height: 100%; }
+
+        /* --- GLOBAL NAVIGATION SCENE --- */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100vw;
+            padding: 25px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 500;
+            background: linear-gradient(to bottom, rgba(6,6,7,0.8), transparent);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .brand-logo-lockup {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 5px;
+            color: var(--text-pure);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .brand-logo-lockup span { color: var(--rose-gold); }
+        .navigation-hotlinks { display: flex; gap: 30px; align-items: center; }
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-link:hover { color: var(--text-pure); }
+        
+        /* --- SIGNATURE LEAD GENERATION CTAs --- */
+        .cta-magnetic-button {
+            background: transparent;
+            border: 1px solid var(--rose-gold);
+            color: var(--text-pure);
+            padding: 12px 24px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .cta-magnetic-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: all 0.5s ease;
+        }
+        .cta-magnetic-button:hover::before { left: 100%; }
+        .cta-magnetic-button:hover {
+            box-shadow: 0 0 20px var(--rose-gold-glow);
+            background: var(--text-pure);
+            color: var(--bg-dark);
+            border-color: var(--text-pure);
+        }
+        .cta-whatsapp-pill {
+            background: #25d366 !important;
+            color: #fff !important;
+            border: none !important;
+        }
+        .cta-whatsapp-pill:hover {
+            box-shadow: 0 0 20px rgba(37,211,102,0.4) !important;
+        }
+
+        /* --- CONTENT MAIN WRAPPER --- */
+        #viewport-scroller-context {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+        }
+
+        section {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh;
+            padding: 120px 6%;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        /* --- THE FLAGSHIP IMAGE INTERFACE MODEL (CSS ENGINE) --- */
+        .flagship-render-node {
+            position: relative;
+            width: 380px;
+            height: 480px;
+            background: #141415;
+            border-radius: 36px 36px 12px 12px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+            padding: 6px;
+            transform-style: preserve-3d;
+            perspective: 1200px;
+        }
+        .flagship-render-node::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px; right: -1px; bottom: -1px;
+            border-radius: 37px 37px 13px 13px;
+            background: linear-gradient(135deg, var(--rose-gold), #423227, var(--rose-gold));
+            z-index: -1;
+        }
+        .flagship-upper-gloss-deck {
+            width: 100%; height: 52%;
+            background: linear-gradient(180deg, #030303 0%, #121213 100%);
+            border-radius: 32px 32px 4px 4px;
+            border-bottom: 2px solid var(--rose-gold);
+            position: relative;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .flagship-brand-string {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            color: #fff;
+            text-align: center;
+        }
+        .flagship-sub-string {
+            font-size: 0.45rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+        .flagship-led-matrix {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        .matrix-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            opacity: 0.3;
+        }
+        .matrix-row.active { opacity: 1; color: var(--electric-blue); filter: drop-shadow(0 0 6px var(--cyan-glow)); }
+        .matrix-row svg { width: 14px; height: 14px; fill: currentColor; }
+        .matrix-label { font-size: 0.45rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+        .matrix-row.active .matrix-label { color: #fff; }
+        
+        .flagship-dispensation-bay {
+            width: 100%; height: 48%;
+            background: linear-gradient(180deg, #161618 0%, #0a0a0b 100%);
+            border-radius: 4px 4px 10px 10px;
+            position: relative;
+        }
+        .dispensation-spout {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 44px; height: 28px;
+            background: linear-gradient(90deg, #444, #888, #333);
+            border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;
+        }
+        .dispensation-spout::after {
+            content: ''; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
+            width: 10px; height: 4px; background: #000; border-radius: 50%;
+            border: 1px solid var(--electric-blue); box-shadow: 0 0 6px var(--electric-blue);
+        }
+        .engraving-string {
+            position: absolute; bottom: 30px; width: 100%; text-align: center;
+            font-size: 0.5rem; letter-spacing: 3px; color: #3a3a3c; text-transform: uppercase;
+        }
+        .drip-grate-deck {
+            position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+            width: 92%; height: 14px; background: #161617; border: 1px solid #2c2c2e; border-radius: 3px;
+        }
+
+        /* --- HERO VIEWPORT LAYOUT --- */
+        #hero-scene-anchor { z-index: 10; }
+        .hero-split-grid {
+            display: grid; grid-template-columns: 1.2fr 0.8fr; width: 100%; align-items: center; gap: 50px;
+        }
+        .hero-copy-engine h1 {
+            font-family: 'Syncopate', sans-serif; font-size: 4rem; line-height: 1.1; margin-bottom: 20px; letter-spacing: -2px;
+        }
+        .hero-copy-engine h1 span { color: var(--rose-gold); display: block; }
+        .hero-copy-engine p {
+            font-size: 1.1rem; color: var(--text-muted); line-height: 1.6; max-width: 540px; margin-bottom: 35px;
+        }
+        .hero-action-row { display: flex; gap: 15px; flex-wrap: wrap; }
+
+        /* --- GLOBAL EDITORIAL HEADINGS --- */
+        .editorial-heading-lockup { margin-bottom: 60px; width: 100%; }
+        .editorial-heading-lockup p { color: var(--rose-gold); font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 8px; }
+        .editorial-heading-lockup h2 { font-family: 'Syncopate', sans-serif; font-size: 2.2rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* --- SECTION 2: METRIC TRUST COUNTERS --- */
+        #metric-trust-benchmarks { background: rgba(10,11,13,0.5); min-height: auto; padding: 60px 6%; border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass); }
+        .trust-counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; gap: 30px; text-align: center; }
+        .counter-card h3 { font-family: 'Syncopate', sans-serif; font-size: 3.5rem; color: #fff; margin-bottom: 5px; }
+        .counter-card h3::after { content: '+'; color: var(--rose-gold); }
+        .counter-card p { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+
+        /* --- PREMIUM APPARATUS INTERACTIVE CARDS --- */
+        .interactive-cards-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; width: 100%; }
+        .apparatus-glass-card {
+            background: var(--glass-card); border: 1px solid var(--border-glass); border-radius: 24px; padding: 40px;
+            position: relative; overflow: hidden; transform-style: preserve-3d; transition: border-color 0.4s;
+        }
+        .apparatus-glass-card:hover { border-color: rgba(195, 155, 125, 0.3); }
+        .card-visual-context-wrapper { width: 100%; height: 180px; display: flex; justify-content: center; align-items: center; margin-bottom: 30px; position: relative; }
+        
+        /* Ambient internal glows within cards */
+        .card-internal-glow {
+            position: absolute; width: 120px; height: 120px; background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
+            opacity: 0.5; pointer-events: none;
+        }
+        .apparatus-glass-card h3 { font-size: 1.4rem; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.5px; }
+        .apparatus-glass-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 30px; }
+
+        /* --- STAGE FLOW SCHEMATIC PURIFICATION TIMELINE --- */
+        .flow-schematic-track { display: flex; flex-direction: column; width: 100%; gap: 20px; position: relative; }
+        .schematic-node {
+            display: grid; grid-template-columns: 0.3fr 0.7fr; background: var(--glass-card); border: 1px solid var(--border-glass);
+            border-radius: 16px; padding: 30px; align-items: center; position: relative; overflow: hidden;
+        }
+        .schematic-meta-index { font-family: 'Syncopate', sans-serif; font-size: 1.5rem; color: rgba(255,255,255,0.08); }
+        .schematic-details h4 { font-size: 1.2rem; margin-bottom: 6px; font-weight: 500; color: var(--rose-gold); }
+        .schematic-details p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- GRID DISPLAY RACK --- */
+        .showcase-display-rack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; width: 100%; }
+        .product-market-card {
+            background: #0b0c0e; border: 1px solid var(--border-glass); border-radius: 28px; padding: 30px;
+            display: flex; flex-direction: column; justify-content: space-between; position: relative;
+        }
+        .product-market-card .price-tag { font-family: 'Syncopate', sans-serif; font-size: 1.1rem; color: #fff; margin: 15px 0; }
+        .product-feature-tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+        .feature-mini-pill { background: rgba(255,255,255,0.04); padding: 6px 12px; border-radius: 6px; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+
+        /* --- INDUSTRIAL CASUALTY TIMELINE COMPONENT --- */
+        .timeline-linear-axis { position: relative; width: 100%; display: flex; flex-direction: column; gap: 40px; }
+        .timeline-linear-axis::before {
+            content: ''; position: absolute; left: 31px; top: 0; bottom: 0; width: 1px; background: var(--border-glass);
+        }
+        .axis-milestone-row { display: flex; gap: 40px; align-items: flex-start; position: relative; }
+        .milestone-indicator-bullet {
+            width: 24px; height: 24px; border-radius: 50%; background: var(--bg-dark); border: 2px solid var(--rose-gold);
+            z-index: 5; margin-left: 20px; box-shadow: 0 0 10px var(--rose-gold-glow);
+        }
+        .milestone-content-block { background: var(--glass-card); border: 1px solid var(--border-glass); border-radius: 16px; padding: 30px; width: 100%; }
+
+        /* --- CAROUSEL MATRICES --- */
+        .testimonial-slider-track { display: flex; gap: 30px; width: 100%; overflow-x: hidden; position: relative; padding: 20px 0; }
+        .testimonial-glass-plate {
+            min-width: 380px; background: var(--glass-card); border: 1px solid var(--border-glass); border-radius: 24px; padding: 40px;
+        }
+        .star-rating-row { color: var(--gold); margin-bottom: 20px; font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* --- LOGO WALL BRANDS ROW --- */
+        .infinite-brand-marquee-container { width: 100%; overflow: hidden; position: relative; background: rgba(255,255,255,0.01); padding: 30px 0; border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass); }
+        .marquee-infinite-track { display: flex; gap: 80px; width: max-content; animation: loopMarquee 25s linear infinite; }
+        .brand-logo-item { font-family: 'Syncopate', sans-serif; font-size: 1.4rem; color: rgba(255,255,255,0.15); letter-spacing: 4px; text-transform: uppercase; }
+        @keyframes loopMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- MAP GRAPHICS PLACEHOLDER --- */
+        .geographic-region-matrix {
+            width: 100%; height: 450px; background: radial-gradient(circle at center, #131519 0%, #08090b 100%);
+            border: 1px solid var(--border-glass); border-radius: 32px; position: relative; overflow: hidden;
+        }
+        .map-vector-dot-grid { width: 100%; height: 100%; opacity: 0.15; background-image: radial-gradient(rgba(255,255,255,0.8) 1px, transparent 0); background-size: 16px 16px; }
+        .map-interactive-pin {
+            position: absolute; width: 12px; height: 12px; background: var(--electric-blue); border-radius: 50%;
+            box-shadow: 0 0 15px var(--electric-blue);
+        }
+        .map-interactive-pin::before {
+            content: ''; position: absolute; top: -10px; left: -10px; width: 32px; height: 32px;
+            border: 1px solid var(--electric-blue); border-radius: 50%; animation: pulseRadar 2s infinite ease-out;
+        }
+        .pin-label-popover { position: absolute; top: -35px; left: 50%; transform: translateX(-50%); background: #1a1c20; padding: 4px 10px; border-radius: 4px; font-size: 0.65rem; white-space: nowrap; border: 1px solid var(--border-glass); }
+        @keyframes pulseRadar { 0% { transform: scale(0.2); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+        /* --- CONTACT MANAGEMENT CONTEXT --- */
+        .luxury-intake-terminal {
+            display: grid; grid-template-columns: 0.9fr 1.1fr; width: 100%; background: var(--glass-card);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border-glass); border-radius: 40px; overflow: hidden;
+        }
+        .intake-editorial-sidebar { padding: 60px; background: linear-gradient(135deg, var(--rose-gold-glow) 0%, transparent 100%); display: flex; flex-direction: column; justify-content: space-between; }
+        .intake-interactive-form-grid { padding: 60px; border-left: 1px solid var(--border-glass); }
+        .form-input-node { position: relative; width: 100%; margin-bottom: 35px; }
+        .form-input-node input, .form-input-node select {
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 12px 0; color: #fff; font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s;
+        }
+        .form-input-node input:focus, .form-input-node select:focus { outline: none; border-color: var(--rose-gold); }
+        .form-input-node label { position: absolute; top: 12px; left: 0; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; pointer-events: none; transition: all 0.3s ease; }
+        .form-input-node input:focus ~ label, .form-input-node input:not(:placeholder-shown) ~ label { top: -12px; font-size: 0.65rem; color: var(--rose-gold); }
+
+        /* --- ARCHITECTURAL WAVE FOOTER --- */
+        footer { background: #030304; padding: 80px 6% 40px 6%; border-top: 1px solid var(--border-glass); position: relative; overflow: hidden; }
+        .footer-columns-structure { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 40px; width: 100%; position: relative; z-index: 10; }
+        .footer-block h4 { font-family: 'Syncopate', sans-serif; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; color: var(--rose-gold); }
+        .footer-block ul { list-style: none; }
+        .footer-block ul li { margin-bottom: 12px; }
+        .footer-block ul li a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-block ul li a:hover { color: #fff; }
+        .footer-wave-graphic-canvas-container { position: absolute; bottom: 0; left: 0; width: 100%; height: 120px; opacity: 0.08; pointer-events: none; }
+
+        /* --- RESPONSIVE LAYOUT ENGINE --- */
+        @media(max-width: 1024px) {
+            .hero-split-grid, .interactive-cards-container, .showcase-display-rack, .luxury-intake-terminal, .footer-columns-structure { grid-template-columns: 1fr; }
+            .trust-counter-grid { grid-template-columns: repeat(2, 1fr); }
+            .intake-interactive-form-grid { border-left: none; border-top: 1px solid var(--border-glass); }
+        }
+        @media(max-width: 768px) {
+            .trust-counter-grid { grid-template-columns: 1fr; }
+            .hero-copy-engine h1 { font-size: 2.8rem; }
+            nav .navigation-hotlinks { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui-cursor-core"></div>
+    <div id="ui-cursor-aura"></div>
+
+    <div class="water-matrix-background">
+        <canvas id="ambient-fluid-stage"></canvas>
+    </div>
+
+    <nav>
+        <a href="#" class="brand-logo-lockup">AQUA<span>PURE</span> PRO</a>
+        <div class="navigation-hotlinks">
+            <a href="#categories" class="nav-link">Products</a>
+            <a href="#technology" class="nav-link">Technology</a>
+            <a href="#services" class="nav-link">AMC & Service</a>
+            <a href="#contact" class="nav-link">Consultation</a>
+            <button class="cta-magnetic-button cta-whatsapp-pill" onclick="window.open('https://wa.me/#', '_blank')">WhatsApp Business</button>
+        </div>
+    </nav>
+
+    <div id="viewport-scroller-context">
+
+        <section id="hero-scene-anchor">
+            <div class="hero-split-grid">
+                <div class="hero-copy-engine">
+                    <h1>Pure Water. <span>Healthy Family.</span></h1>
+                    <p>Authorized Premium Dealer & Enterprise Engineering Partner. We deliver clean, mineral-balanced water solutions for luxury residential environments, medical infrastructure, and large industrial ecosystems.</p>
+                    <div class="hero-action-row">
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#products')" style="background:#fff; color:#000; border-color:#fff;">Shop Products</button>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')">Book Installation</button>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:center; align-items:center;">
+                    <div class="flagship-render-node" id="hero-interactive-purifier-model">
+                        <div class="flagship-upper-gloss-deck">
+                            <div class="flagship-brand-string">AQUAPURE</div>
+                            <div class="flagship-sub-string">Premium Water Purifier</div>
+                            <div class="flagship-led-matrix">
+                                <div class="matrix-row active">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2B12 2C6.5 7.5 3 11.5 3 15C3 19.5 6.5 22 12 22C17.5 22 21 19.5 21 15C21 11.5 17.5 7.5 12 2Z"/></svg>
+                                    <span class="matrix-label">Purifying</span>
+                                </div>
+                                <div class="matrix-row active">
+                                    <svg viewBox="0 0 24 24"><path d="M4 4H20V7H4V4ZM4 10H20V13H4V10ZM4 16H20V19H4V16Z"/></svg>
+                                    <span class="matrix-label">RO</span>
+                                </div>
+                                <div class="matrix-row active">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C12 2 7 7 7 11C7 14.5 9.5 16 12 16C14.5 16 17 14.5 17 11C17 7 12 2 12 2Z"/></svg>
+                                    <span class="matrix-label">Mineral</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flagship-dispensation-bay">
+                            <div class="dispensation-spout"></div>
+                            <div class="engraving-string">Pure By Nature</div>
+                            <div class="drip-grate-deck"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metric-trust-benchmarks">
+            <div class="trust-counter-grid">
+                <div class="counter-card">
+                    <h3 class="js-counter-digit" data-target="10000">0</h3>
+                    <p>Installations Completed</p>
+                </div>
+                <div class="counter-card">
+                    <h3 class="js-counter-digit" data-target="15">0</h3>
+                    <p>Years Industry Authority</p>
+                </div>
+                <div class="counter-card">
+                    <h3 class="js-counter-digit" data-target="24">0</h3>
+                    <p>Emergency Fleet Support</p>
+                </div>
+                <div class="counter-card">
+                    <h3 class="js-counter-digit" data-target="100">0</h3>
+                    <p>Genuine Certified Inventory</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="categories">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Product Portfolios</p>
+                    <h2>Purification Systems</h2>
+                </div>
+                <div class="interactive-cards-container">
+                    <div class="apparatus-glass-card js-tilt-card">
+                        <div class="card-visual-context-wrapper"><div class="card-internal-glow"></div></div>
+                        <h3>Domestic RO Systems</h3>
+                        <p>Ultra-premium drinking water processing nodes optimized for private residences and luxury modern apartments.</p>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')">Request Specs</button>
+                    </div>
+                    <div class="apparatus-glass-card js-tilt-card">
+                        <div class="card-visual-context-wrapper"><div class="card-internal-glow" style="background:rgba(0,255,100,0.1)"></div></div>
+                        <h3>Commercial RO Plants</h3>
+                        <p>High-output modular purification hubs engineered for enterprise offices, hospitals, and educational institutions.</p>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')">Request Quote</button>
+                    </div>
+                    <div class="apparatus-glass-card js-tilt-card">
+                        <div class="card-visual-context-wrapper"><div class="card-internal-glow" style="background:rgba(200,100,255,0.1)"></div></div>
+                        <h3>Alkaline/Mineralizer Units</h3>
+                        <p>Advanced ionization processors that enrich high-purity water streams with bio-available trace minerals.</p>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')">Explore Tech</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose-us">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Operational Benchmarks</p>
+                    <h2>Engineered Reliability</h2>
+                </div>
+                <div class="interactive-cards-container">
+                    <div class="apparatus-glass-card">
+                        <h3>Authorized Tier-1 Dealer</h3>
+                        <p>Direct supply line access to authentic manufacturing parts and premium product editions with factory warranties.</p>
+                    </div>
+                    <div class="apparatus-glass-card">
+                        <h3>Certified Engineers</h3>
+                        <p>Every field team member undergoes rigorous performance tracking certification to handle precision calibration protocols.</p>
+                    </div>
+                    <div class="apparatus-glass-card">
+                        <h3>Pre-Emptive AMC Support</h3>
+                        <p>Automated cloud scheduling monitors filtration life cycles to deploy service technicians before metric decay occurs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="technology">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Internal Separation Sequence</p>
+                    <h2>Molecular Treatment Stages</h2>
+                </div>
+                <div class="flow-schematic-track">
+                    <div class="schematic-node">
+                        <div class="schematic-meta-index">01</div>
+                        <div class="schematic-details">
+                            <h4>High-Density Sediment Matrix</h4>
+                            <p>Extracts particulate suspended materials, micro-scale organic debris, and heavy silt down to 5 microns.</p>
+                        </div>
+                    </div>
+                    <div class="schematic-node">
+                        <div class="schematic-meta-index">02</div>
+                        <div class="schematic-details">
+                            <h4>Bespoke Adsorption Carbon Layer</h4>
+                            <p>Eliminates high-vapor chemical structures, volatile solvents, dissolved synthetic compounds, and residual chlorine ions.</p>
+                        </div>
+                    </div>
+                    <div class="schematic-node">
+                        <div class="schematic-meta-index">03</div>
+                        <div class="schematic-details">
+                            <h4>Sub-Micron RO Membrane Isolation</h4>
+                            <p>Forces water streams through a semi-permeable boundary layer to screen out 99.9% of mineral salts and dissolved heavy metals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Curated Flagship Hardware</p>
+                    <h2>Featured Hardware Arrays</h2>
+                </div>
+                <div class="showcase-display-rack">
+                    <div class="product-market-card">
+                        <div>
+                            <h3>AquaPure Signature Carbon</h3>
+                            <p class="price-tag">On Request</p>
+                            <div class="product-feature-tag-list">
+                                <span class="feature-mini-pill">Multi-Stage RO</span>
+                                <span class="feature-mini-pill">Mineral Control</span>
+                            </div>
+                        </div>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')" style="width:100%;">Submit Acquisition Request</button>
+                    </div>
+                    <div class="product-market-card">
+                        <div>
+                            <h3>AquaPure Enterprise 250 LPH</h3>
+                            <p class="price-tag">Commercial Tier</p>
+                            <div class="product-feature-tag-list">
+                                <span class="feature-mini-pill">Dual Pumps</span>
+                                <span class="feature-mini-pill">Stainless Frame</span>
+                            </div>
+                        </div>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')" style="width:100%;">Submit Acquisition Request</button>
+                    </div>
+                    <div class="product-market-card">
+                        <div>
+                            <h3>AquaPure Smart Ionizer</h3>
+                            <p class="price-tag">Alkaline Series</p>
+                            <div class="product-feature-tag-list">
+                                <span class="feature-mini-pill">Touch Interface</span>
+                                <span class="feature-mini-pill">pH Adjust</span>
+                            </div>
+                        </div>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')" style="width:100%;">Submit Acquisition Request</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Operational Protocol</p>
+                    <h2>Integration Timeline</h2>
+                </div>
+                <div class="timeline-linear-axis">
+                    <div class="axis-milestone-row">
+                        <div class="milestone-indicator-bullet"></div>
+                        <div class="milestone-content-block">
+                            <h4>Phase 01 / On-Site Laboratory Water Analysis</h4>
+                            <p>Field technicians conduct a multi-parameter chemical assessment of your supply infrastructure to identify specific contaminant loads.</p>
+                        </div>
+                    </div>
+                    <div class="axis-milestone-row">
+                        <div class="milestone-indicator-bullet"></div>
+                        <div class="milestone-content-block">
+                            <h4>Phase 02 / System Engineering Customization</h4>
+                            <p>We configure the purification elements and flow-membrane pathways to address your local municipal water profile.</p>
+                        </div>
+                    </div>
+                    <div class="axis-milestone-row">
+                        <div class="milestone-indicator-bullet"></div>
+                        <div class="milestone-content-block">
+                            <h4>Phase 03 / Precision Calibration & Commissioning</h4>
+                            <p>Factory specialists install the hardware, verify high-pressure line parameters, and perform baseline water profile analysis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Life Cycle Optimization</p>
+                    <h2>Annual Maintenance Agreements (AMC)</h2>
+                </div>
+                <div class="interactive-cards-container">
+                    <div class="apparatus-glass-card">
+                        <h3>Platinum Residential Protection</h3>
+                        <p>Includes quarterly filter change-outs, unscheduled breakdown response windows, and unlimited membrane health profiling inspections.</p>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')">Secure Plan</button>
+                    </div>
+                    <div class="apparatus-glass-card">
+                        <h3>Enterprise Mission-Critical AMC</h3>
+                        <p>Engineered for high-output applications. Features guaranteed 4-hour on-site deployment response SLA targets and diagnostic monitoring metrics.</p>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')">Secure Plan</button>
+                    </div>
+                    <div class="apparatus-glass-card">
+                        <h3>On-Demand Component Rebuild</h3>
+                        <p>Complete multi-brand reverse osmosis membrane stack restoration, high-pressure pump rebuilds, and electrical system diagnostics.</p>
+                        <button class="cta-magnetic-button" onclick="scrollToElement('#contact')">Book Service</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="commercial">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Enterprise Environments</p>
+                    <h2>Scale Architecture Applications</h2>
+                </div>
+                <div class="interactive-cards-container">
+                    <div class="apparatus-glass-card">
+                        <h3>Luxury Hospitality Networks</h3>
+                        <p>Custom water filtration arrays for hotels and premium restaurants that protect heavy kitchen assets while delivering pure table water profiles.</p>
+                    </div>
+                    <div class="apparatus-glass-card">
+                        <h3>Corporate Workplace Infrastructure</h3>
+                        <p>Centrally distributed drinking water infrastructure hubs engineered for dense commercial towers and high-capacity offices.</p>
+                    </div>
+                    <div class="apparatus-glass-card">
+                        <h3>Industrial Scale Assembly Lines</h3>
+                        <p>High-discharge water purification systems configured for electronics production facilities and medical research laboratories.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Verified Deployments</p>
+                    <h2>Enterprise Testimonials</h2>
+                </div>
+                <div class="testimonial-slider-track" id="testimonial-track-container">
+                    <div class="testimonial-glass-plate">
+                        <div class="star-rating-row">★★★★★</div>
+                        <p style="font-size:0.95rem; line-height:1.6; color:#e5e5ea; margin-bottom:20px;">"The AquaPure Pro team completely overhauled the high-output reverse osmosis water infrastructure at our manufacturing plant. Their technical precision is unmatched."</p>
+                        <h4 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">VP of Infrastructure Operations</h4>
+                    </div>
+                    <div class="testimonial-glass-plate">
+                        <div class="star-rating-row">★★★★★</div>
+                        <p style="font-size:0.95rem; line-height:1.6; color:#e5e5ea; margin-bottom:20px;">"Their proactive maintenance contracts removed all operational overhead from our water systems. Filter replacement swaps happen cleanly before tracking decay metrics trigger."</p>
+                        <h4 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Operations Lead, Apex Medical Group</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="infinite-brand-marquee-container">
+            <div class="marquee-infinite-track">
+                <span class="brand-logo-item">KENT</span>
+                <span class="brand-logo-item">AQUAGUARD</span>
+                <span class="brand-logo-item">LIVPURE</span>
+                <span class="brand-logo-item">AO SMITH</span>
+                <span class="brand-logo-item">PUREIT</span>
+                <span class="brand-logo-item">V-GUARD</span>
+                <span class="brand-logo-item">KENT</span>
+                <span class="brand-logo-item">AQUAGUARD</span>
+                <span class="brand-logo-item">LIVPURE</span>
+                <span class="brand-logo-item">AO SMITH</span>
+                <span class="brand-logo-item">PUREIT</span>
+                <span class="brand-logo-item">V-GUARD</span>
+            </div>
+        </div>
+
+        <section id="service-areas">
+            <div style="width:100%;">
+                <div class="editorial-heading-lockup">
+                    <p>Geographic Fleet Coverage</p>
+                    <h2>Operational Logistics Network</h2>
+                </div>
+                <div class="geographic-region-matrix">
+                    <div class="map-vector-dot-grid"></div>
+                    <div class="map-interactive-pin" style="top:40%; left:30%;">
+                        <div class="pin-label-popover">Metro Command Hub</div>
+                    </div>
+                    <div class="map-interactive-pin" style="top:65%; left:55%;">
+                        <div class="pin-label-popover">Logistics Terminal South</div>
+                    </div>
+                    <div class="map-interactive-pin" style="top:25%; left:75%;">
+                        <div class="pin-label-popover">Industrial Support Base East</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="luxury-intake-terminal">
+                <div class="intake-editorial-sidebar">
+                    <h2>Initiate Engineering <span>Consultation</span></h2>
+                    <p>Submit your building parameter constraints or domestic water testing profiles to define optimal deployment configurations.</p>
+                </div>
+                <div class="intake-interactive-form-grid">
+                    <form id="lead-generation-processor" onsubmit="handleFormPipeline(event)">
+                        <div class="form-input-node">
+                            <input type="text" id="form-name" placeholder=" " required>
+                            <label>Full Name / Enterprise Identity</label>
+                        </div>
+                        <div class="form-input-node">
+                            <input type="tel" id="form-phone" placeholder=" " required>
+                            <label>Direct Contact Line</label>
+                        </div>
+                        <div class="form-input-node">
+                            <input type="email" id="form-email" placeholder=" ">
+                            <label>Email Crypt Target</label>
+                        </div>
+                        <div class="form-input-node">
+                            <select id="form-requirement" required>
+                                <option value="" disabled selected style="background:#111; color:#fff;">System Requirement Context</option>
+                                <option value="residential-premium" style="background:#111; color:#fff;">Private Residential Core System</option>
+                                <option value="commercial-amc" style="background:#111; color:#fff;">Enterprise Network Asset AMC Protection</option>
+                                <option value="industrial-scale" style="background:#111; color:#fff;">High Volume Processing Plant Construction</option>
+                            </select>
+                        </div>
+                        <div style="display:flex; gap:15px; flex-wrap:wrap; margin-top:30px;">
+                            <button type="submit" class="cta-magnetic-button" style="background:#fff; color:#000; font-weight:700;">Book Site Visit</button>
+                            <button type="button" class="cta-magnetic-button cta-whatsapp-pill" onclick="window.open('https://wa.me/#', '_blank')">Direct WhatsApp Line</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-columns-structure">
+                <div>
+                    <h3 class="brand-logo-lockup" style="margin-bottom:15px;">AQUA<span>PURE</span> PRO</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.6; max-width:260px;">High-purity liquid engineering systems, direct corporate procurement access, and multi-brand annual maintenance contracts.</p>
+                </div>
+                <div class="footer-block">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#categories">Domestic Purifiers</a></li>
+                        <li><a href="#categories">Commercial Plants</a></li>
+                        <li><a href="#categories">Alkaline Systems</a></li>
+                    </ul>
+                </div>
+                <div class="footer-block">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Annual Maintenance (AMC)</a></li>
+                        <li><a href="#services">Filter Replacement Arrays</a></li>
+                        <li><a href="#process">Water Analysis Protocols</a></li>
+                    </ul>
+                </div>
+                <div class="footer-block">
+                    <h4>Direct Channels</h4>
+                    <ul>
+                        <li><a href="tel:#">Primary Operations Fleet</a></li>
+                        <li><a href="#contact">Central Engineering Base</a></li>
+                        <li><a href="mailto:#">Enterprise Procurement Core</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top:60px; border-top:1px solid var(--border-glass); padding-top:30px; display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+                <span>&copy; 2026 AQUAPURE PRO. All Rights Reserved. Private Trade Facility network.</span>
+                <span>Designed for Ultimate Purity Performance.</span>
+            </div>
+            <div class="footer-wave-graphic-canvas-container">
+                <canvas id="footer-wave-render-deck"></canvas>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- LENIS LUXURY SMOOTH SCROLL INTEGRATION ---
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1
+        });
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time)=>{ lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+
+        // --- MOUSE TRACKING MATRIX CURSOR ---
+        const coreCursor = document.getElementById('ui-cursor-core');
+        const auraCursor = document.getElementById('ui-cursor-aura');
+
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(coreCursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(auraCursor, { x: e.clientX, y: e.clientY, duration: 0.25 });
+        });
+
+        document.querySelectorAll('.cta-magnetic-button, .apparatus-glass-card, input, select, a').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                auraCursor.style.width = '50px';
+                auraCursor.style.height = '50px';
+                auraCursor.style.backgroundColor = 'rgba(195,155,125,0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                auraCursor.style.width = '36px';
+                auraCursor.style.height = '36px';
+                auraCursor.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // --- AMBIENT PROCEDURAL BACKGROUND FLUID SIMULATION ---
+        const bgCanvas = document.getElementById('ambient-fluid-stage');
+        const bgCtx = bgCanvas.getContext('2d');
+        let fluidParticles = [];
+
+        function resizeBackgroundCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBackgroundCanvas);
+        resizeBackgroundCanvas();
+
+        class LiquidParticle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * bgCanvas.height;
+            }
+            reset() {
+                this.x = Math.random() * bgCanvas.width;
+                this.y = bgCanvas.height + 20;
+                this.radius = Math.random() * 3 + 1;
+                this.speedY = Math.random() * -0.8 - 0.2;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.25 + 0.05;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) this.reset();
+            }
+            draw() {
+                bgCtx.fillStyle = `rgba(0, 122, 255, ${this.opacity})`;
+                bgCtx.beginPath();
+                bgCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+        }
+
+        function buildFluidArray() {
+            fluidParticles = [];
+            let volumetricMax = Math.floor((bgCanvas.width * bgCanvas.height) / 10000);
+            for(let i = 0; i < volumetricMax; i++) {
+                fluidParticles.push(new LiquidParticle());
+            }
+        }
+        buildFluidArray();
+        window.addEventListener('resize', buildFluidArray);
+
+        function renderFluidLoop() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            for(let i = 0; i < fluidParticles.length; i++) {
+                fluidParticles[i].update();
+                fluidParticles[i].draw();
+            }
+            requestAnimationFrame(renderFluidLoop);
+        }
+        renderFluidLoop();
+
+        // --- HERO RENDER INTERACTIVE INTERFACE INTERACTION ---
+        const heroModel = document.getElementById('hero-interactive-purifier-model');
+        gsap.to(heroModel, { y: -15, rotationY: 6, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true });
+
+        window.addEventListener('mousemove', (e) => {
+            let normalizeX = (e.clientX / window.innerWidth) - 0.5;
+            let normalizeY = (e.clientY / window.innerHeight) - 0.5;
+            gsap.to(heroModel, { rotationY: normalizeX * 30, rotationX: -normalizeY * 30, duration: 0.7, ease: "power2.out" });
+        });
+
+        // --- SCROLLTRIGGER METRIC COUNTER TRIGGERS ---
+        document.querySelectorAll('.js-counter-digit').forEach(digit => {
+            let targetVal = parseInt(digit.getAttribute('data-target'));
+            gsap.to(digit, {
+                scrollTrigger: { trigger: digit, start: "top 90%", toggleActions: "play none none none" },
+                innerText: targetVal, duration: 2, snap: { innerText: 1 }, ease: "power3.out"
+            });
+        });
+
+        // --- 3D INTERACTIVE TILT DECK ---
+        document.querySelectorAll('.js-tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                let rect = card.getBoundingClientRect();
+                let x = e.clientX - rect.left - (rect.width/2);
+                let y = e.clientY - rect.top - (rect.height/2);
+                gsap.to(card, { rotationY: x * 0.08, rotationX: -y * 0.08, transformPerspective: 600, duration: 0.3 });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, { rotationY: 0, rotationX: 0, duration: 0.5 });
+            });
+        });
+
+        // --- REVEAL EFFECTS ACROSS SECTIONS ---
+        document.querySelectorAll('.apparatus-glass-card, .schematic-node, .product-market-card').forEach(block => {
+            gsap.from(block, {
+                scrollTrigger: { trigger: block, start: "top 85%", toggleActions: "play none none none" },
+                opacity: 0, y: 40, duration: 0.8, ease: "power3.out"
+            });
+        });
+
+        // --- PROCEDURAL FOOTER SINE WAVE GRAPHIC ---
+        const waveCanvas = document.getElementById('footer-wave-render-deck');
+        const waveCtx = waveCanvas.getContext('2d');
+        let waveTime = 0;
+
+        function setWaveCanvasSize() {
+            waveCanvas.width = waveCanvas.parentElement.clientWidth;
+            waveCanvas.height = 120;
+        }
+        window.addEventListener('resize', setWaveCanvasSize);
+        setWaveCanvasSize();
+
+        function drawWaveLoop() {
+            waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
+            waveCtx.fillStyle = 'rgba(195, 155, 125, 0.4)';
+            waveCtx.beginPath();
+            waveCtx.moveTo(0, waveCanvas.height);
+            
+            for(let x = 0; x <= waveCanvas.width; x++) {
+                let y = Math.sin(x * 0.005 + waveTime) * 20 + 60;
+                waveCtx.lineTo(x, y);
+            }
+            
+            waveCtx.lineTo(waveCanvas.width, waveCanvas.height);
+            waveCtx.closePath();
+            waveCtx.fill();
+            
+            waveTime += 0.02;
+            requestAnimationFrame(drawWaveLoop);
+        }
+        drawWaveLoop();
+
+        // --- UTILITY FRAMEWORKS ---
+        function scrollToElement(selector) {
+            lenis.scrollTo(selector, { offset: -40, duration: 1.2 });
+        }
+
+        function handleFormPipeline(event) {
+            event.preventDefault();
+            alert("Strategic coordination matrix updated successfully. Our technical advisor deployment unit will reach out to you within the hour.");
+            document.getElementById('lead-generation-processor').reset();
+        }
+    </script>
+</body>
+</html>
